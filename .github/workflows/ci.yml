@@ -4,19 +4,16 @@ on:
   pull_request:
 
 jobs:
-  smoke:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
-      - run: pip install -r requirements.txt || true
-      - name: Import smoke
-        run: |
-          python - <<'PY'
-          import importlib
-          for m in ["numpy","pandas","matplotlib","scipy","yfinance"]:
-              importlib.import_module(m)
-          print("✅ basic imports ok")
-          PY
+          python-version: "3.11"
+      - name: Install test dependencies
+        # Offline-testable subset: the suite (harness, options pricing,
+        # NDVI pipeline properties) deliberately needs no network access.
+        run: pip install numpy pandas matplotlib scipy scikit-learn pytest
+      - name: Run test suite
+        run: python -m pytest tests -q

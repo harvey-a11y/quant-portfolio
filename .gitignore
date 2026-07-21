@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# data artifacts written by notebook runs (kept out of version control)
+asset_prices_weekly.csv
+asset_prices_with_georisk_proxy.csv
+semimonth_ndvi_market_dataset.csv
