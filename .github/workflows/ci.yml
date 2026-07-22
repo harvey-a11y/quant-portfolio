@@ -6,14 +6,20 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Install test dependencies
         # Offline-testable subset: the suite (harness, options pricing,
         # NDVI pipeline properties) deliberately needs no network access.
-        run: pip install numpy pandas matplotlib scipy scikit-learn pytest
+        run: pip install numpy pandas matplotlib scipy scikit-learn pytest ruff
+      - name: Lint (ruff, .py sources only — notebooks excluded)
+        run: ruff check --exclude "*.ipynb" harness/ tests/ projects/
       - name: Run test suite
         run: python -m pytest tests -q

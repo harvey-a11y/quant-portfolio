@@ -53,8 +53,8 @@ _ROOT = os.path.dirname(os.path.dirname(_HERE))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from harness.costs import apply_costs
-from harness.metrics import summary
+from harness.costs import apply_costs  # noqa: E402  (needs sys.path insert above)
+from harness.metrics import summary  # noqa: E402
 
 SEASON_MONTHS = (4, 7)          # April..July inclusive
 SLOTS_PER_YEAR_CALENDAR = 24    # semi-monthly bars in a REAL year

@@ -23,7 +23,21 @@ from harness.metrics import (
 )
 from harness.costs import apply_costs
 from harness.splits import purged_walk_forward
-from harness.plotting import plot_equity_curves
+
+# Plotting needs matplotlib, which is optional: the metrics/costs/splits
+# modules must stay importable without it (e.g. minimal CI or headless use).
+try:
+    from harness.plotting import plot_equity_curves
+except ImportError as _exc:  # matplotlib (or a dependency of it) missing
+    _PLOTTING_IMPORT_ERROR = _exc
+
+    def plot_equity_curves(*args, **kwargs):
+        """Stub raised when matplotlib is unavailable."""
+        raise ImportError(
+            "harness.plotting could not be imported (matplotlib is required "
+            "for plot_equity_curves; install it with 'pip install matplotlib'). "
+            f"Original error: {_PLOTTING_IMPORT_ERROR}"
+        ) from _PLOTTING_IMPORT_ERROR
 
 __all__ = [
     "sharpe_ratio",

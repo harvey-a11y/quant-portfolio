@@ -22,7 +22,6 @@ Conventions used throughout this repo
 from __future__ import annotations
 
 import numpy as np
-import pandas as pd
 
 TRADING_DAYS_PER_YEAR = 252
 

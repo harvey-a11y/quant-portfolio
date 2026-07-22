@@ -82,7 +82,9 @@ def calculate_greeks(S, K, T, r, sigma, option_type: str = "call") -> dict:
 
 def implied_volatility(market_price, S, K, T, r, option_type: str = "call") -> float:
     """Invert Black-Scholes for sigma via Brent's method; NaN if no root."""
-    objective = lambda sigma: black_scholes(S, K, T, r, sigma, option_type) - market_price
+    def objective(sigma):
+        return black_scholes(S, K, T, r, sigma, option_type) - market_price
+
     try:
         return float(brentq(objective, 1e-4, 5.0))
     except ValueError:

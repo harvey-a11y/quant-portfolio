@@ -3,7 +3,6 @@
 import math
 
 import numpy as np
-import pandas as pd
 import pytest
 
 from harness.metrics import (
@@ -97,7 +96,6 @@ class TestCagr:
         # actual calendar).  Annualising the 15 periods at 8/year (the
         # bug in the original NDVI notebook) claims the growth happened
         # in under 2 years instead of 5.
-        r = [0.01] * 15
         inflated = (1.01**15) ** (8 / 15) - 1
         honest_5y = (1.01**15) ** (1 / 5) - 1
         assert inflated > honest_5y * 2  # the bug matters, materially
