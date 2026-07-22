@@ -31,7 +31,9 @@ Reproduce with:
 python hmm_walkforward.py   # fixed seed (42), fixed date window, yfinance GC=F
 ```
 
-Numbers above were computed 2026-07-21; yfinance can revise history slightly, so re-runs may differ in the last decimal.
+[`walkforward_results.csv`](walkforward_results.csv) is the frozen reference output of that script (daily positions and net returns), committed so re-runs can be verified against it.
+
+Numbers above were computed 2026-07-21; yfinance can revise history slightly, so re-runs may differ in the last decimal. One further honest caveat: the harness splitter's purge/embargo was not applied in this run (`purge=0`), so each training window runs right up to the day before its test block.
 
 ## Notebook
 

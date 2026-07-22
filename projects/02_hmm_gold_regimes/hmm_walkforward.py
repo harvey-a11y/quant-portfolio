@@ -43,9 +43,9 @@ _ROOT = os.path.dirname(os.path.dirname(_HERE))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from harness.costs import apply_costs
-from harness.metrics import summary
-from harness.splits import purged_walk_forward
+from harness.costs import apply_costs  # noqa: E402  (needs sys.path insert above)
+from harness.metrics import summary  # noqa: E402
+from harness.splits import purged_walk_forward  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
@@ -126,16 +126,25 @@ def walk_forward(log_ret: pd.Series, cost_bps: float = COST_BPS_PER_SIDE) -> dic
     values = log_ret.values
     regime_is_lowvol = np.full(n, np.nan)  # decoded regime per day, OOS only
 
-    for train_idx, test_idx in purged_walk_forward(
+    for window_i, (train_idx, test_idx) in enumerate(purged_walk_forward(
         n, initial_train=INITIAL_TRAIN, test_size=REFIT_EVERY
-    ):
+    )):
         # Scaler fit on training data only (the original fit it full-sample).
         scaler = StandardScaler().fit(values[train_idx].reshape(-1, 1))
         x_all = scaler.transform(values.reshape(-1, 1)).ravel()
         try:
             model, low_vol = _fit_hmm(x_all[train_idx])
-        except Exception:
-            continue  # keep regimes NaN for this block (treated as flat)
+        except Exception as exc:
+            # Not silent: a failed fit means this block trades flat, which
+            # would otherwise be indistinguishable from a deliberate signal.
+            # (printed to stderr because warnings are filtered above)
+            print(
+                f"WARNING: HMM fit failed on walk-forward window {window_i} "
+                f"(test days {test_idx[0]}..{test_idx[-1]}): {exc!r}; "
+                "regimes stay NaN for this block (treated as flat)",
+                file=sys.stderr,
+            )
+            continue
         for t in test_idx:
             # Viterbi decode on the prefix ending at t; last state = day t's
             # regime estimate using information available at close of day t.
