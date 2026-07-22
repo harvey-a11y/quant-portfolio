@@ -22,4 +22,4 @@ The notebook remains the standalone demo (fetches a live AAPL spot via yfinance)
 
 ## Example Output
 
-![AAPL Call Option — Price vs Strike](../../assets/04_APPL_call_option_price_vs_strike_price.png)
+![AAPL Call Option — Price vs Strike](../../assets/04_AAPL_call_option_price_vs_strike_price.png)
