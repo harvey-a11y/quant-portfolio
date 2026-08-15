@@ -15,4 +15,6 @@ scikit-learn>=1.3,<2
 pytest>=8.0,<10
 # Lint only; not needed to run the notebooks, so it is absent from
 # requirements.txt by design.
-ruff>=0.6,<1
+# Pinned exactly: a ruff release that enables new rules turns CI red with
+# no code change, which is what happened on 0.15 -> 0.16.
+ruff==0.16.3

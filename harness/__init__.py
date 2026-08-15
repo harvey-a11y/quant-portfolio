@@ -12,16 +12,16 @@ annualisation conventions, cost assumptions and out-of-sample discipline
 are identical across projects and unit-tested in ``tests/``.
 """
 
+from harness.costs import apply_costs
 from harness.metrics import (
+    annualised_vol,
+    cagr,
+    max_drawdown,
     sharpe_ratio,
     sortino_ratio,
-    max_drawdown,
-    cagr,
-    annualised_vol,
-    turnover_from_positions,
     summary,
+    turnover_from_positions,
 )
-from harness.costs import apply_costs
 from harness.splits import purged_walk_forward
 
 # Plotting needs matplotlib, which is optional: the metrics/costs/splits
@@ -40,14 +40,14 @@ except ImportError as _exc:  # matplotlib (or a dependency of it) missing
         ) from _PLOTTING_IMPORT_ERROR
 
 __all__ = [
+    "annualised_vol",
+    "apply_costs",
+    "cagr",
+    "max_drawdown",
+    "plot_equity_curves",
+    "purged_walk_forward",
     "sharpe_ratio",
     "sortino_ratio",
-    "max_drawdown",
-    "cagr",
-    "annualised_vol",
-    "turnover_from_positions",
     "summary",
-    "apply_costs",
-    "purged_walk_forward",
-    "plot_equity_curves",
+    "turnover_from_positions",
 ]

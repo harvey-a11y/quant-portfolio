@@ -10,7 +10,7 @@ information from the test block leaks into training.
 
 from __future__ import annotations
 
-from typing import Iterator, Tuple
+from collections.abc import Iterator
 
 import numpy as np
 
@@ -21,7 +21,7 @@ def purged_walk_forward(
     test_size: int,
     purge: int = 0,
     expanding: bool = True,
-) -> Iterator[Tuple[np.ndarray, np.ndarray]]:
+) -> Iterator[tuple[np.ndarray, np.ndarray]]:
     """Yield (train_idx, test_idx) for expanding (or rolling) walk-forward.
 
     Parameters

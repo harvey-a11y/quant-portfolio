@@ -43,9 +43,9 @@ _ROOT = os.path.dirname(os.path.dirname(_HERE))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from harness.costs import apply_costs  # noqa: E402  (needs sys.path insert above)
-from harness.metrics import summary  # noqa: E402
-from harness.splits import purged_walk_forward  # noqa: E402
+from harness.costs import apply_costs
+from harness.metrics import summary
+from harness.splits import purged_walk_forward
 
 warnings.filterwarnings("ignore")
 
@@ -108,7 +108,7 @@ def replicate_original(log_ret: pd.Series) -> dict:
     stats = summary(strat_simple, positions=in_market.astype(float),
                     name="in-sample (original, biased)")
     stats["days_in_market"] = int(in_market.sum())
-    stats["days_total"] = int(len(in_market))
+    stats["days_total"] = len(in_market)
     return stats
 
 
@@ -134,7 +134,7 @@ def walk_forward(log_ret: pd.Series, cost_bps: float = COST_BPS_PER_SIDE) -> dic
         x_all = scaler.transform(values.reshape(-1, 1)).ravel()
         try:
             model, low_vol = _fit_hmm(x_all[train_idx])
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - deliberate, see comment below
             # Not silent: a failed fit means this block trades flat, which
             # would otherwise be indistinguishable from a deliberate signal.
             # (printed to stderr because warnings are filtered above)

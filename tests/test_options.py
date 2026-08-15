@@ -12,7 +12,6 @@ import math
 
 import numpy as np
 import pytest
-
 from options_pricing import (
     black_scholes,
     calculate_greeks,
