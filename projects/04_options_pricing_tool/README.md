@@ -20,6 +20,20 @@
 
 The notebook remains the standalone demo (fetches a live AAPL spot via yfinance).
 
+## How to run
+
+Install the dependencies once from the repo root (`pip install -r requirements.txt`), then run the tests from the repo root:
+
+```bash
+python -m pytest tests/test_options.py -q
+```
+
+[`options_pricing.py`](options_pricing.py) is an importable module rather than a script - it has no `__main__` block and nothing to execute. Use it as `from options_pricing import black_scholes, monte_carlo_option, calculate_greeks, implied_volatility` with `projects/04_options_pricing_tool` on `sys.path` (the repo-root `conftest.py` does this for the test suite).
+
+The runnable demo is the notebook [`04_options_pricing_tool.ipynb`](04_options_pricing_tool.ipynb). Open it from this directory with `jupyter lab 04_options_pricing_tool.ipynb` (JupyterLab is declared in the repo-root `requirements.txt`, so the install above covers it), then run its single cell. It needs network access for the yfinance spot lookup. It installs nothing itself: its `!pip install` line is commented out and the dependencies come from the repo-root `requirements.txt`.
+
+**Data terms.** The only external data this project touches is a live AAPL spot pulled from Yahoo Finance through the unofficial `yfinance` scraper. Upstream terms are documented in [`../../DATA_SOURCES.md`](../../DATA_SOURCES.md).
+
 ## Example Output
 
 ![AAPL Call Option — Price vs Strike](../../assets/04_AAPL_call_option_price_vs_strike_price.png)
