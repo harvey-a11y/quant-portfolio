@@ -1,0 +1,18 @@
+# CI install manifest: the offline-testable subset of requirements.txt.
+# The suite (harness, options pricing, NDVI pipeline properties) deliberately
+# needs no network access, so the data-fetching and Earth Engine packages are
+# left out rather than installed to sit idle.
+#
+# Every specifier here MUST be byte-identical to the one in requirements.txt,
+# so CI validates the same version ranges a reader gets for the packages it
+# does install; the ones left out are validated nowhere. Only ruff is allowed
+# to be CI-only. tests/test_requirements_consistency.py enforces both rules.
+numpy>=1.24,<3
+pandas>=2.0,<4
+matplotlib>=3.7,<4
+scipy>=1.10,<2
+scikit-learn>=1.3,<2
+pytest>=8.0,<10
+# Lint only; not needed to run the notebooks, so it is absent from
+# requirements.txt by design.
+ruff>=0.6,<1

@@ -16,9 +16,16 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install test dependencies
-        # Offline-testable subset: the suite (harness, options pricing,
-        # NDVI pipeline properties) deliberately needs no network access.
-        run: pip install numpy pandas matplotlib scipy scikit-learn pytest ruff
+        # requirements-ci.txt is a second hand-maintained manifest: the
+        # offline-testable subset of requirements.txt, since the suite
+        # deliberately needs no network access. What is guaranteed: for every package in
+        # BOTH files the specifier is byte-identical, enforced by
+        # tests/test_requirements_consistency.py on each run. What is not:
+        # requirements.txt itself is never resolved or installed here, so the
+        # bounds on the packages CI omits (yfinance, hmmlearn, pytrends,
+        # earthengine-api, jupyterlab, ipykernel) are untested by this
+        # workflow. Those can break with CI staying green.
+        run: pip install -r requirements-ci.txt
       - name: Lint (ruff, .py sources only — notebooks excluded)
         run: ruff check --exclude "*.ipynb" harness/ tests/ projects/
       - name: Run test suite
