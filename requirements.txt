@@ -1,13 +1,60 @@
-numpy>=1.24
-pandas>=2.0
-matplotlib>=3.7
-scipy>=1.10
-yfinance>=0.2
-hmmlearn>=0.3
-scikit-learn>=1.3
-pytrends>=4.9
-pytest>=8.0
-# Only needed to re-run notebook 03 (requires an authenticated
-# Google Earth Engine project; not used by the test suite or CI):
-geemap>=0.32
-earthengine-api>=0.1.4
+# Floors and ceilings, not a lockfile. The two bounds on a line are different
+# kinds of claim, and neither of them says "every version in this range is
+# known to work":
+#
+#   ceiling  Blocks the next major line above the version recorded in the
+#            environment block below. It does NOT stop a jump up from the
+#            floor: pip may resolve anywhere between the two bounds, and only
+#            the single recorded point has actually been run. Where no version
+#            is recorded, the package is not installed here at all and its
+#            ceiling is an unverified judgement call.
+#   floor    The oldest release the code was written against. Nothing in this
+#            repo re-verifies it: no test run, no CI job and no install
+#            exercises the floor. Treat it as provenance, not as a guarantee.
+#
+# ---------------------------------------------------------------------------
+# Environment in which the test suite passes, recorded 2026-08-15
+# ---------------------------------------------------------------------------
+# Read off this machine with importlib.metadata on that date; nothing was
+# installed or upgraded to produce the list. 49 tests pass under:
+#
+#   Python        3.11.15 (Windows)
+#   numpy         2.4.6
+#   pandas        3.0.3
+#   matplotlib    3.11.1
+#   scipy         1.17.1
+#   scikit-learn  1.9.0
+#   pytest        9.1.1
+#
+# Installed on the same machine but never imported by the suite, so recorded
+# for completeness rather than as evidence it works: yfinance 1.5.1.
+#
+# Not installed on that machine at all: hmmlearn, pytrends, jupyterlab,
+# ipykernel, earthengine-api. Their bounds below are supported by nothing here
+# - not by this run, and not by CI, which installs requirements-ci.txt and
+# never resolves them either.
+#
+# This is NOT necessarily the environment that produced the audited figures
+# dated 2026-07-21 in the notebooks and READMEs: those versions were not
+# recorded at the time and no list of them exists in this repo. So a version
+# difference is a candidate explanation for numbers that differ from the
+# reported ones, but not one you can check.
+#
+# Supported Python: 3.11-3.13, the matrix in .github/workflows/ci.yml.
+numpy>=1.24,<3
+pandas>=2.0,<4
+matplotlib>=3.7,<4
+scipy>=1.10,<2
+yfinance>=0.2,<2
+hmmlearn>=0.3,<0.4
+scikit-learn>=1.3,<2
+pytrends>=4.9,<5
+pytest>=8.0,<10
+# Only needed to open and run the notebooks, not to run the test suite:
+jupyterlab>=4.0,<5
+ipykernel>=6.25,<7
+# Only needed to re-run notebook 03 (requires an authenticated Google Earth
+# Engine project; not used by the test suite or CI). The floor is 0.1.400, not
+# 0.1.4. No earthengine-api version is recorded in the block
+# above, so the ceiling is deliberate conservatism:
+earthengine-api>=0.1.400,<1
