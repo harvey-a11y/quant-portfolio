@@ -2,8 +2,10 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 # data artifacts written by notebook runs (kept out of version control)
 asset_prices_weekly.csv
 asset_prices_with_georisk_proxy.csv
+asset_prices_with_volatility_proxy_NO_GEORISK.csv
 semimonth_ndvi_market_dataset.csv
